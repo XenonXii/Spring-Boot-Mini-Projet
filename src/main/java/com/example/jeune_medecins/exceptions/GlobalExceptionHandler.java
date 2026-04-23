@@ -9,21 +9,34 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 public class GlobalExceptionHandler {
 
     @ExceptionHandler(AccountExistsException.class)
-    public ResponseEntity<String> handleAgeInsufficient(AccountExistsException e){
+    public ResponseEntity<String> handleAccountExistent(AccountExistsException e){
         return ResponseEntity.badRequest().body(e.getMessage());
     }
     @ExceptionHandler(ReclamationNotFoundException.class)
-    public ResponseEntity<String> handleAgeInsufficient(ReclamationNotFoundException e){
+    public ResponseEntity<String> handleReclamationNotFound(ReclamationNotFoundException e){
         return ResponseEntity.badRequest().body(e.getMessage());
     }
 
     @ExceptionHandler(UserNotFoundException.class)
-    public ResponseEntity<String> handleAgeInsufficient(UserNotFoundException e){
+    public ResponseEntity<String> handleUserNotFound(UserNotFoundException e){
         return ResponseEntity.badRequest().body(e.getMessage());
     }
 
     @ExceptionHandler(EtabNotFoundException.class)
-    public ResponseEntity<String> handleAgeInsufficient(EtabNotFoundException e){
+    public ResponseEntity<String> handleEtabNotFound(EtabNotFoundException e){
         return ResponseEntity.badRequest().body(e.getMessage());
     }
+
+
+    @ExceptionHandler(AccountUnactiveException.class)
+    public ResponseEntity<String> handleAccountUnactive(AccountUnactiveException e){
+        return ResponseEntity.badRequest().body(e.getMessage());
+    }
+
+    @ExceptionHandler(InvalidTokenException.class)
+    public ResponseEntity<String> HnadleInvalidTokenException(InvalidTokenException e){
+        return ResponseEntity.badRequest().body(e.getMessage());
+    }
+
+
 }

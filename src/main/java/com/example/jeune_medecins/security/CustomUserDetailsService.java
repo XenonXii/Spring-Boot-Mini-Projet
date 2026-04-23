@@ -1,6 +1,7 @@
 package com.example.jeune_medecins.security;
 
 import com.example.jeune_medecins.entities.User;
+import com.example.jeune_medecins.enums.AccountStatus;
 import com.example.jeune_medecins.repositories.UserRepository;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;

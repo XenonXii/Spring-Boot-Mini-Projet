@@ -15,16 +15,13 @@ import java.util.Collections;
 
 public class JwtFilter extends OncePerRequestFilter {
     private final JWTService jwtService;
-    private final UserRepository userRepository;
 
-    public JwtFilter(JWTService jwtService,UserRepository userRepository) {
+    public JwtFilter(JWTService jwtService) {
         this.jwtService = jwtService;
-        this.userRepository = userRepository;
     }
     @Override
-    protected void doFilterInternal(HttpServletRequest request,
-                HttpServletResponse response,
-                FilterChain filterChain) throws ServletException, IOException {
+    protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response,
+                                    FilterChain filterChain) throws ServletException, IOException {
 
             // 1. Get the Authorization header
             String authHeader = request.getHeader("Authorization");

@@ -9,7 +9,7 @@ import lombok.NoArgsConstructor;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class JeuneMedResponseDTO extends UserResponseDTO{
+public class JeuneMedResponseDTO extends BaseUserResponseDTO{
     private String specialAttribute;
 
 }

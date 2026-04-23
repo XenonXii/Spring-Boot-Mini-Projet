@@ -2,15 +2,11 @@ package com.example.jeune_medecins.DTOs;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
 
-@Data
-@AllArgsConstructor
-@NoArgsConstructor
-public abstract class UserRequestDTO {
-    private String name;
+@EqualsAndHashCode(callSuper = true)
 
-    private String email;
-
-    private String cin;
+public class UserRequestDTO extends BaseUserRequestDTO {
+    // No additional fields needed
 }

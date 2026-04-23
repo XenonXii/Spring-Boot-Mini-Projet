@@ -17,7 +17,9 @@ public class ReclamationMapper {
                 re.getDescription(),
                 re.getStatus().toString(),
                 re.getUser().getId(),
-                re.getEtablissement().getId()
+                re.getEtablissement().getId(),
+                re.getUser().getName(),
+                re.getEtablissement().getName()
         );
         return reclamationResponseDTO;
     }

@@ -9,6 +9,6 @@ import lombok.NoArgsConstructor;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class JeuneMedRequestDTO extends UserRequestDTO{
+public class JeuneMedRequestDTO extends BaseUserRequestDTO {
     private String specialAttribute;
 }

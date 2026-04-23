@@ -41,13 +41,15 @@ public class User {
     @Enumerated(EnumType.STRING)
     private AccountStatus status;
 
-    //Jeune Medecin Only
+
     private String specialAttribute;
 
-    //Jeune Medecin Only
+    // fetchType.LAZY means only load the counter-part of the relationship when asked for
     @OneToMany(mappedBy = "user", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
     private List<Reclamation> reclamations;
 
+
+    // PrePersist means when creating a new instance of User run this method
     @PrePersist
     public void prePersist(){
         if(this.creationDate == null){

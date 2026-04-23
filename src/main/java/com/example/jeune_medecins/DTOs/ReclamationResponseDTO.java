@@ -23,7 +23,10 @@ public class ReclamationResponseDTO {
 
     private Long userId;
 
-
     private Long etabId;
+
+    private String userName;
+
+    private String etabName;
 
 }

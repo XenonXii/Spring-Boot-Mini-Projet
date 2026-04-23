@@ -1,6 +1,7 @@
 package com.example.jeune_medecins.controllers;
 
 import com.example.jeune_medecins.DTOs.JeuneMedRequestDTO;
+import com.example.jeune_medecins.DTOs.JeuneMedResponseDTO;
 import com.example.jeune_medecins.DTOs.UserRequestDTO;
 import com.example.jeune_medecins.DTOs.UserResponseDTO;
 import com.example.jeune_medecins.entities.User;
@@ -97,7 +98,7 @@ public class UserController {
     }
 
     @PostMapping("/register/jeune")
-    public ResponseEntity<UserResponseDTO> registerJeuneMed(
+    public ResponseEntity<JeuneMedResponseDTO> registerJeuneMed(
             @RequestBody JeuneMedRequestDTO user
     ){
         User savedUser = userService.registerJeune(
@@ -105,7 +106,7 @@ public class UserController {
         );
 
         return ResponseEntity.status(201).body(
-                UserMapper.toDTO(savedUser)
+                UserMapper.toJeuneMedDTO(savedUser)
         );
     }
 }

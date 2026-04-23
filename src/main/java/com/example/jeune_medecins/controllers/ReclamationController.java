@@ -5,6 +5,7 @@ import com.example.jeune_medecins.DTOs.ReclamationResponseDTO;
 import com.example.jeune_medecins.entities.Reclamation;
 import com.example.jeune_medecins.enums.ReclamationStatus;
 import com.example.jeune_medecins.mappers.ReclamationMapper;
+import com.example.jeune_medecins.security.JWTService;
 import com.example.jeune_medecins.services.ReclamationService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -18,7 +19,7 @@ public class ReclamationController {
 
     private final ReclamationService reclamationService;
 
-    public ReclamationController(ReclamationService reclamationService) {
+    public ReclamationController(ReclamationService reclamationService,JWTService jwtService) {
         this.reclamationService = reclamationService;
     }
 
@@ -32,8 +33,8 @@ public class ReclamationController {
         );
     }
 
-    @GetMapping("/directeur/reclamations/user/{userId}")
-    public ResponseEntity<List<ReclamationResponseDTO>> getReclamationsByUserId(@PathVariable Long userId) {
+    @GetMapping("/med/reclamations/user")
+    public ResponseEntity<List<ReclamationResponseDTO>> getReclamationsByUserId(@RequestAttribute("userId") Long userId) {
         return ResponseEntity.ok(
                 reclamationService.getReclamationsByUserId(userId)
                         .stream()
@@ -42,12 +43,14 @@ public class ReclamationController {
         );
     }
 
-    @PostMapping("/jeunemed/reclamations/create")
+    @PostMapping("/med/reclamations/create")
     public ResponseEntity<ReclamationResponseDTO> createReclamation(
             @RequestBody ReclamationRequestDTO dto,
-            @RequestParam Long userId,
-            @RequestParam Long etabId
+            @RequestParam Long etabId,
+            @RequestAttribute("userId") Long userId
     ) {
+
+
         Reclamation r = ReclamationMapper.toEntity(dto);
         Reclamation saved = reclamationService.createReclamation(r, userId, etabId);
         return ResponseEntity.ok(ReclamationMapper.toDTO(saved));

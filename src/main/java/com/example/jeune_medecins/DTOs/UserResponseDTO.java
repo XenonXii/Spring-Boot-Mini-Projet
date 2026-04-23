@@ -6,28 +6,13 @@ import com.example.jeune_medecins.enums.Role;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
 import java.util.List;
 
-@Data
-@AllArgsConstructor
-@NoArgsConstructor
-public abstract class UserResponseDTO {
-    private Long id;
-
-    private String name;
-
-    private String email;
-
-    private String cin;
-
-    private LocalDateTime creationDate;
-
-    private Role role;
-
-    private String status;
-
+@EqualsAndHashCode(callSuper = true)
+public  class UserResponseDTO extends BaseUserResponseDTO{
 
 }
